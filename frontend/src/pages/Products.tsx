@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import api from '../services/api';
+import api, { getAssetUrl } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { 
   Plus, Edit2, Trash2, Search, Filter, X, Loader2, 
@@ -386,7 +386,7 @@ export const Products: React.FC = () => {
                 <div className="h-40 bg-[var(--color-bg-tertiary)] relative flex items-center justify-center border-b border-[var(--color-border)]">
                   {prod.image_path ? (
                     <img 
-                      src={`http://localhost:5000/${prod.image_path}`} 
+                      src={getAssetUrl(prod.image_path)} 
                       alt={prod.name} 
                       className="w-full h-full object-cover" 
                     />
@@ -684,7 +684,7 @@ export const Products: React.FC = () => {
                 <div className="w-full md:w-1/3 h-48 bg-[var(--color-bg-tertiary)] rounded-2xl overflow-hidden relative border border-[var(--color-border)] flex items-center justify-center">
                   {activeProduct.image_path ? (
                     <img 
-                      src={`http://localhost:5000/${activeProduct.image_path}`} 
+                      src={getAssetUrl(activeProduct.image_path)} 
                       alt={activeProduct.name} 
                       className="w-full h-full object-cover" 
                     />

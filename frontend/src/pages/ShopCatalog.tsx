@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useEcommerce } from '../context/EcommerceContext';
-import api from '../services/api';
+import api, { getAssetUrl } from '../services/api';
 import { Search, Filter, ShoppingCart, Loader2, ArrowRight, Package } from 'lucide-react';
 
 interface Product {
@@ -182,7 +182,7 @@ export const ShopCatalog: React.FC = () => {
                 <div className="h-40 bg-[var(--color-bg-tertiary)] relative flex items-center justify-center border-b border-[var(--color-border)]">
                   {prod.image_path ? (
                     <img 
-                      src={`http://localhost:5000/${prod.image_path}`} 
+                      src={getAssetUrl(prod.image_path)} 
                       alt={prod.name} 
                       className="w-full h-full object-cover" 
                     />

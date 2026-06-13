@@ -27,4 +27,14 @@ api.interceptors.request.use(
   }
 );
 
+export const getAssetUrl = (imagePath: string | null): string => {
+  if (!imagePath) return '';
+  const apiBase = api.defaults.baseURL || 'http://localhost:5000/api';
+  const serverBase = apiBase.endsWith('/api') ? apiBase.slice(0, -4) : apiBase;
+  // Ensure we don't double slash
+  const cleanBase = serverBase.endsWith('/') ? serverBase.slice(0, -1) : serverBase;
+  const cleanPath = imagePath.startsWith('/') ? imagePath.slice(1) : imagePath;
+  return `${cleanBase}/${cleanPath}`;
+};
+
 export default api;
